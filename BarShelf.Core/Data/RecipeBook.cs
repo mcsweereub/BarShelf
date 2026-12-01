@@ -1,4 +1,6 @@
-namespace BarShelf.Core.Components
+using BarShelf.Core.Components;
+
+namespace BarShelf.Core.Data
 {
     public static class RecipeBook
     {

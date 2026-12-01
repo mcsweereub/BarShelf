@@ -2,7 +2,7 @@ using BarShelf.Core.Components;
 
 namespace BarShelf.Core
 {
-    public class Matches
+    public class Match
     {
         public required Cocktail cocktail;
         

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BarShelf.App/BarShelf.App.csproj" />
+  <Project Path="BarShelf.Core/BarShelf.Core.csproj" />
+  <Project Path="BarShelf.Tests/BarShelf.Tests.csproj" />
+</Solution>

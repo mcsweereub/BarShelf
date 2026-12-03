@@ -4,7 +4,7 @@ namespace BarShelf.Core.Data
 {
     public static class RecipeBook
     {
-        public static List<Cocktail> Cocktails = new List<Cocktail>{};
+        public static List<Cocktail> Cocktails = [];
 
         public static void LoadRecipies()
         {
@@ -12,15 +12,15 @@ namespace BarShelf.Core.Data
                 {
                     id = 1,
                     name = "RedBull Vodka",
-                    ingredients = new HashSet<Ingredients>
+                    ingredients = new HashSet<Ingredient>
                     {
-                        new Ingredients
+                        new Ingredient
                         {
                             name = "redbull",
                             type = Core.Components.Enums.IngredientCategory.Soda
 
                         },
-                        new Ingredients
+                        new Ingredient
                         {
                             name = "vodka",
                             type = Core.Components.Enums.IngredientCategory.Liquour
@@ -34,15 +34,15 @@ namespace BarShelf.Core.Data
                 {
                     id = 2,
                     name = "Bourbon and Coke",
-                    ingredients = new HashSet<Ingredients>
+                    ingredients = new HashSet<Ingredient>
                     {
-                        new Ingredients
+                        new Ingredient
                         {
                             name = "coke",
                             type = Core.Components.Enums.IngredientCategory.Soda
 
                         },
-                        new Ingredients
+                        new Ingredient
                         {
                             name = "bourbon",
                             type = Core.Components.Enums.IngredientCategory.Liquour
@@ -52,15 +52,15 @@ namespace BarShelf.Core.Data
             );
 
 
-                        Cocktails.Add(new Cocktail
+            Cocktails.Add(new Cocktail
             {
                 id = 3,
                 name = "Gin and Tonic",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "gin",   type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "tonic", type = Core.Components.Enums.IngredientCategory.Soda },
-                    new Ingredients { name = "lime",  type = Core.Components.Enums.IngredientCategory.Garnish }
+                    new Ingredient { name = "gin",   type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "tonic", type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "lime",  type = Core.Components.Enums.IngredientCategory.Garnish }
                 }
             });
 
@@ -68,11 +68,11 @@ namespace BarShelf.Core.Data
             {
                 id = 4,
                 name = "Cuba Libre",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "white rum", type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "coke",      type = Core.Components.Enums.IngredientCategory.Soda },
-                    new Ingredients { name = "lime",      type = Core.Components.Enums.IngredientCategory.Garnish }
+                    new Ingredient { name = "white rum", type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "coke",      type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "lime",      type = Core.Components.Enums.IngredientCategory.Garnish }
                 }
             });
 
@@ -80,10 +80,10 @@ namespace BarShelf.Core.Data
             {
                 id = 5,
                 name = "Screwdriver",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "vodka",        type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "orange juice", type = Core.Components.Enums.IngredientCategory.Fruit }
+                    new Ingredient { name = "vodka",        type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "orange juice", type = Core.Components.Enums.IngredientCategory.Fruit }
                 }
             });
 
@@ -91,11 +91,11 @@ namespace BarShelf.Core.Data
             {
                 id = 6,
                 name = "Moscow Mule",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "vodka",       type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "ginger beer", type = Core.Components.Enums.IngredientCategory.Soda },
-                    new Ingredients { name = "lime",        type = Core.Components.Enums.IngredientCategory.Garnish }
+                    new Ingredient { name = "vodka",       type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "ginger beer", type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "lime",        type = Core.Components.Enums.IngredientCategory.Garnish }
                 }
             });
 
@@ -103,11 +103,11 @@ namespace BarShelf.Core.Data
             {
                 id = 7,
                 name = "Dark and Stormy",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "dark rum",    type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "ginger beer", type = Core.Components.Enums.IngredientCategory.Soda },
-                    new Ingredients { name = "lime",        type = Core.Components.Enums.IngredientCategory.Garnish }
+                    new Ingredient { name = "dark rum",    type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "ginger beer", type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "lime",        type = Core.Components.Enums.IngredientCategory.Garnish }
                 }
             });
 
@@ -115,10 +115,10 @@ namespace BarShelf.Core.Data
             {
                 id = 8,
                 name = "Vodka Cranberry",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "vodka",           type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "cranberry juice", type = Core.Components.Enums.IngredientCategory.Fruit }
+                    new Ingredient { name = "vodka",           type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "cranberry juice", type = Core.Components.Enums.IngredientCategory.Fruit }
                 }
             });
 
@@ -126,10 +126,10 @@ namespace BarShelf.Core.Data
             {
                 id = 9,
                 name = "Whisky Ginger",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "whisky",     type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "ginger ale", type = Core.Components.Enums.IngredientCategory.Soda }
+                    new Ingredient { name = "whisky",     type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "ginger ale", type = Core.Components.Enums.IngredientCategory.Soda }
                 }
             });
 
@@ -137,11 +137,24 @@ namespace BarShelf.Core.Data
             {
                 id = 10,
                 name = "Paloma",
-                ingredients = new HashSet<Ingredients>
+                ingredients = new HashSet<Ingredient>
                 {
-                    new Ingredients { name = "tequila",          type = Core.Components.Enums.IngredientCategory.Liquour },
-                    new Ingredients { name = "grapefruit soda",  type = Core.Components.Enums.IngredientCategory.Soda },
-                    new Ingredients { name = "lime",             type = Core.Components.Enums.IngredientCategory.Garnish }
+                    new Ingredient { name = "tequila",          type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "grapefruit soda",  type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "lime",             type = Core.Components.Enums.IngredientCategory.Garnish }
+                }
+            });
+
+            Cocktails.Add(new Cocktail
+            {
+                id = 11,
+                name = "Mojito",
+                ingredients = new HashSet<Ingredient>
+                {
+                    new Ingredient { name = "white rum",   type = Core.Components.Enums.IngredientCategory.Liquour },
+                    new Ingredient { name = "lime juice",  type = Core.Components.Enums.IngredientCategory.Fruit },
+                    new Ingredient { name = "soda water",  type = Core.Components.Enums.IngredientCategory.Soda },
+                    new Ingredient { name = "mint",        type = Core.Components.Enums.IngredientCategory.Garnish }
                 }
             });
 

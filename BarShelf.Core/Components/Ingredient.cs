@@ -2,7 +2,7 @@ using BarShelf.Core.Components.Enums;
 
 namespace BarShelf.Core.Components
 {
-    public class Ingredients
+    public class Ingredient
     {
 
         public required string name;

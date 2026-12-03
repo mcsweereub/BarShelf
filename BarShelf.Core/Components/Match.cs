@@ -1,12 +1,10 @@
-using BarShelf.Core.Components;
-
-namespace BarShelf.Core
+namespace BarShelf.Core.Components
 {
     public class Match
     {
         public required Cocktail cocktail;
         
-        public List<Ingredients>? missing;
+        public List<Ingredient>? missing;
 
     }
 }

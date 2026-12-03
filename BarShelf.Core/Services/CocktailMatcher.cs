@@ -7,15 +7,13 @@ namespace BarShelf.Core.Services
 {
     public class CocktailMatcher
     {
-        public static List<Cocktail> Cocktails = RecipeBook.Cocktails;
-
-        public static List<Cocktail> FindFullMatch()
+        public static List<Cocktail> FindFullMatch(List<Cocktail> ct, HashSet<String> pantry)
         {
             List<Cocktail> results = [];
 
-            foreach(Cocktail c in Cocktails)
+            foreach(Cocktail c in ct)
             {
-                bool canMake = c.ingredients.All(n => Pantry.items.Contains(n.name) || n.type == Garnish);
+                bool canMake = c.ingredients.All(n => pantry.Contains(n.name) || n.type == Garnish);
                 if (canMake)
                 {
                     results.Add(c);
@@ -24,34 +22,21 @@ namespace BarShelf.Core.Services
             return results;
         }
 
-        public static List<Match> FindNearMatch()
+        public static List<Match> FindNearMatch(List<Cocktail> ct, HashSet<String> pantry)
         {
             List<Match> match = [];
 
-            foreach(Cocktail c in Cocktails)
+            foreach(Cocktail c in ct)
             {
-                List<Ingredients> missing = c.ingredients.Where(n => !Pantry.items.Contains(n.name)).ToList();
-                if (missing.Count() == 1)
+                List<Ingredient> missing = c.ingredients.Where(n => !pantry.Contains(n.name) && n.type != Garnish).ToList();
+
+                if(missing.Count() == 1)
                 {
                     match.Add(new Match
                     {
                         cocktail = c,
                         missing = missing
                     });
-                }
-                else
-                {
-
-                    int garnCount = missing.Count(m => m.type == Garnish);
-
-                    if((missing.Count() - garnCount) == 1)
-                    {
-                        match.Add(new Match
-                        {
-                            cocktail = c,
-                            missing = missing
-                        });
-                    }
                 }
             }
             return match;

@@ -10,6 +10,7 @@ namespace BarShelf.App
 
         public static void Setup()
         {
+            RecipeBook.LoadRecipies();
             ActionSelection();
         }
 
@@ -19,16 +20,19 @@ namespace BarShelf.App
 
             while (action is not null && !action.Equals("quit"))
             {
-                Console.WriteLine("\nSelect Action: Add, Find, Quit");
+                Console.WriteLine("\nSelect Action: Add, Find, Buy, Quit");
                 action = Console.ReadLine()?.ToLowerInvariant();
 
                 switch (action)
                 {
                     case "add":
-                        Pantry.AddNewIngredients();
+                        AddNewIngredients();
                         break;
                     case "find":
                         FindCocktails();
+                        break;
+                    case "buy":
+                        FindEffectiveIngredient();
                         break;
                     default:
                         break;
@@ -39,8 +43,8 @@ namespace BarShelf.App
         public static void FindCocktails()
         {
             Console.WriteLine("\nFinding Cocktails...");
-            List<Cocktail> fullMatch = CocktailMatcher.FindFullMatch();
-            List<Match> nearMatch = CocktailMatcher.FindNearMatch();
+            List<Cocktail> fullMatch = CocktailMatcher.FindFullMatch(RecipeBook.Cocktails, Pantry.items);
+            List<Match> nearMatch = CocktailMatcher.FindNearMatch(RecipeBook.Cocktails, Pantry.items);
 
             foreach (Cocktail f in fullMatch)
             {
@@ -51,10 +55,45 @@ namespace BarShelf.App
             {
                 Console.Write("\n" + f.cocktail.name + " is almost able to be made but is missing: ");
                 if(f.missing is null) continue;
-                foreach( Ingredients i in f.missing)
+                foreach(Ingredient i in f.missing)
                 {
                     Console.Write(i.name + " ");
                 }
+            }
+            Console.WriteLine();
+        }
+
+        public static void AddNewIngredients()
+        {
+            string? item = "";
+            
+            Console.WriteLine("Add to Pantry: type done to close");
+            while (item is not null && !item.Equals("done"))
+            {
+                item = Console.ReadLine()?.ToLowerInvariant();
+
+                if (item is not null && !item.Equals("") && !item.Equals("done"))
+                {
+                    Pantry.AddIngredient(item);
+                }
+            }
+
+            Console.WriteLine("\nYour Pantry:");
+            foreach(string thing in Pantry.items)
+            {
+                Console.Write(thing + " ");
+            }
+            Console.WriteLine();
+        }
+
+        public static void FindEffectiveIngredient()
+        {
+            var best = IngredientQuerier.FindEffective(RecipeBook.Cocktails, Pantry.items);
+
+            Console.WriteLine("The ingredient to unlock the most cocktails is: " + best.ingredient.name);
+            Console.WriteLine("This will unlock: ");
+            foreach(Cocktail c in best.Cocktails){
+                Console.Write(c.name + " ");
             }
             Console.WriteLine();
         }

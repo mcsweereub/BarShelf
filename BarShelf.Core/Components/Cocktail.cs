@@ -8,7 +8,7 @@ namespace BarShelf.Core.Components
 
         public string? description;
 
-        public required HashSet<Ingredients> ingredients;
+        public required HashSet<Ingredient> ingredients;
 
         public Glass? glass;
     }
